@@ -6,7 +6,15 @@
 - A calendar you can browse by month
 - A 7-day weather forecast from [Open-Meteo](https://open-meteo.com)
 - Post-it notes that you can rearrange and group by color, stored only on this device
+- News from [yesterday's Hacker News front page](https://news.ycombinator.com/front), with a choice of 1–30 stories (default 5)
 - Custom background and accent colors
+
+The four widgets below the clock share two equal columns with content-sized rows and stack on narrow screens.
+News follows Hacker News's previous UTC day and page order. Stories are cached locally for
+30 minutes, with dated cached results available if a refresh fails. Clicked article and
+comments links are dimmed independently, with viewed URLs stored only on this device.
+Fetching News requires the extension's Hacker News host
+permission; a plain local web preview may be blocked by CORS.
 
 ## Install
 

@@ -2,11 +2,12 @@
   "manifest_version": 3,
   "name": "Better New Tab",
   "version": "0.1.0",
-  "description": "A calm new tab: clock, browsable calendar, weather forecast and local sticky notes.",
+  "description": "A calm new tab: clock, calendar, weather, local sticky notes and yesterday's Hacker News stories.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
   "permissions": ["storage"],
+  "host_permissions": ["https://news.ycombinator.com/*"],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

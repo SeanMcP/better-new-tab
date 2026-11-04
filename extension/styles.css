@@ -86,12 +86,13 @@ button {
 
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  grid-template-rows: auto auto minmax(340px, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  align-content: start;
   grid-template-areas:
     'clock clock'
     'calendar weather'
-    'notes notes';
+    'notes news';
   gap: 20px;
   max-width: 1120px;
   min-height: 100vh;
@@ -103,18 +104,19 @@ button {
 .calendar { grid-area: calendar; }
 .weather { grid-area: weather; }
 .notes { grid-area: notes; }
+.news { grid-area: news; }
 
 @media (max-width: 760px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    grid-template-areas: 'clock' 'calendar' 'weather' 'notes';
+    grid-template-areas: 'clock' 'calendar' 'weather' 'notes' 'news';
     padding: 24px 16px;
   }
-  .notes { min-height: 420px; }
 }
 
 .card {
+  min-width: 0;
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -646,6 +648,78 @@ button {
   min-height: 1.4em;
   font-size: 13px;
 }
+
+.notes,
+.news {
+  display: flex;
+  flex-direction: column;
+}
+
+.notes > .card-header,
+.news > .card-header {
+  flex: none;
+  flex-wrap: wrap;
+}
+
+/* ---- News -------------------------------------------------------------------------------- */
+
+.news-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.news-count input {
+  width: 4em;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-strong);
+}
+
+.news-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.news-status,
+.news-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.news-status { margin: 0 0 10px; }
+.news-status:empty { display: none; }
+
+.news-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.news-list li + li {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.news a {
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.news-title { font-weight: 550; }
+.news a:visited,
+.news a.is-visited { color: var(--muted); }
+.news a:hover { text-decoration: underline; }
+.news a:focus-visible { border-radius: 2px; }
+.news-retry { margin-bottom: 12px; }
+.news-retry[hidden] { display: none; }
 
 /* ---- Notes ------------------------------------------------------------------------------- */
 
