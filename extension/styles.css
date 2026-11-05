@@ -442,11 +442,36 @@ button {
   flex: none;
 }
 
+.weather-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.weather-links {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.weather-links[hidden] {
+  display: none;
+}
+
+.weather-links .icon-button {
+  font-size: 16px;
+}
+
+.weather-header .unit-toggle {
+  flex: none;
+}
+
 .weather-place {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 70%;
+  min-width: 0;
   padding: 4px 10px 4px 6px;
   margin-left: -6px;
   border: 0;

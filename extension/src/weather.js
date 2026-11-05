@@ -125,9 +125,15 @@ export async function mountWeather(root, { locale = navigator.language } = {}) {
 
   root.innerHTML = `
     <header class="card-header weather-header">
-      <button type="button" class="weather-place" aria-label="Change location">
-        ${icons.location}<span class="weather-place-name"></span>
-      </button>
+      <div class="weather-location">
+        <button type="button" class="weather-place" aria-label="Change location">
+          ${icons.location}<span class="weather-place-name"></span>
+        </button>
+        <div class="weather-links" hidden>
+          <a class="icon-button" data-weather-link="search">${icons.search}</a>
+          <a class="icon-button" data-weather-link="radar">${icons.radar}</a>
+        </div>
+      </div>
       <div class="unit-toggle" role="group" aria-label="Temperature unit">
         <button type="button" data-unit="fahrenheit">°F</button>
         <button type="button" data-unit="celsius">°C</button>
@@ -141,6 +147,20 @@ export async function mountWeather(root, { locale = navigator.language } = {}) {
 
   function syncHeader() {
     placeName.textContent = location ? location.name : 'Set location';
+    root.querySelector('.weather-links').hidden = !location;
+    if (location) {
+      const { name, latitude, longitude } = location;
+      // Geolocation has coordinates but no city name to use in the search.
+      const query = name === 'My location' ? `${latitude},${longitude}` : name;
+      const search = root.querySelector('[data-weather-link="search"]');
+      search.href = `https://www.google.com/search?${new URLSearchParams({ q: `weather in ${query}` })}`;
+      search.setAttribute('aria-label', `Search Google for weather in ${name}`);
+      search.title = `Search Google for weather in ${name}`;
+      const radar = root.querySelector('[data-weather-link="radar"]');
+      radar.href = `https://www.windy.com/?radar,${latitude.toFixed(4)},${longitude.toFixed(4)},8`;
+      radar.setAttribute('aria-label', `View weather radar for ${name} on Windy`);
+      radar.title = `View weather radar for ${name} on Windy`;
+    }
     for (const button of root.querySelectorAll('[data-unit]')) {
       button.setAttribute('aria-pressed', String(button.dataset.unit === unit));
     }
