@@ -1,6 +1,6 @@
 # Better New Tab
 
-🆕 A Chrome new tab page with:
+A new tab page for Chrome and Firefox with:
 
 - A clock with time zone, 12/24-hour and seconds options
 - A calendar you can browse by month
@@ -18,8 +18,19 @@ permission; a plain local web preview may be blocked by CORS.
 
 ## Install
 
+### Chrome
+
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select the `extension` folder.
+
+### Firefox
+
+The extension works in Firefox without changes.
+
+1. Open `about:debugging` and select **This Firefox**.
+2. Click **Load Temporary Add-on** and select `extension/manifest.json`.
+
+When Firefox closes, it removes temporary add-ons. Permanent installation requires a Mozilla-signed add-on.
 
 ## Hide Chrome's footer
 
